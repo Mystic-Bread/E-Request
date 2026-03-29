@@ -1,0 +1,234 @@
+// Use this file at https://dbdiagram.io/
+// Copy and paste this entire content to generate your database diagram
+
+Table users {
+  id bigint [pk, increment]
+  name varchar(255) [not null]
+  email varchar(255) [unique, not null]
+  google_id varchar(255)
+  student_number varchar(255)
+  address text
+  phone varchar(255)
+  course varchar(255)
+  profile_picture varchar(255)
+  email_verified_at timestamp
+  password varchar(255) [not null]
+  remember_token varchar(100)
+  uploaded_credentials text
+  school_year varchar(255)
+  semester varchar(255)
+  student_type varchar(255)
+  year_level varchar(255)
+  section varchar(255)
+  last_name varchar(255)
+  first_name varchar(255)
+  middle_name varchar(255)
+  date_of_birth date
+  place_of_birth varchar(255)
+  sex varchar(255)
+  age int
+  civil_status varchar(255)
+  city_address text
+  parent_spouse varchar(255)
+  parent_spouse_address text
+  maiden_last_name varchar(255)
+  maiden_first_name varchar(255)
+  maiden_middle_name varchar(255)
+  emergency_contact varchar(255)
+  emergency_telephone varchar(255)
+  elementary_school varchar(255)
+  elementary_address varchar(255)
+  elementary_year varchar(255)
+  high_school_school varchar(255)
+  high_school_address varchar(255)
+  high_school_year varchar(255)
+  marriage_contract varchar(255)
+  death_certificate varchar(255)
+  department_id bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table registrar_admins {
+  id bigint [pk, increment]
+  name varchar(255) [not null]
+  email varchar(255) [unique, not null]
+  employee_id varchar(255) [unique, not null]
+  email_verified_at timestamp
+  password varchar(255) [not null]
+  role varchar(255) [default: 'registrar_admin']
+  is_active boolean [default: true]
+  profile_picture varchar(255)
+  remember_token varchar(100)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table departments {
+  id bigint [pk, increment]
+  name varchar(255) [not null]
+  code varchar(255) [unique, not null]
+  description text
+  head_name varchar(255)
+  head_email varchar(255)
+  head_phone varchar(255)
+  is_active boolean [default: true]
+  department_type varchar(20) [default: 'academic']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table department_accounts {
+  id bigint [pk, increment]
+  department_id bigint [not null]
+  username varchar(255) [unique, not null]
+  email varchar(255) [unique, not null]
+  password varchar(255) [not null]
+  name varchar(255) [not null]
+  position varchar(255)
+  phone varchar(255)
+  profile_picture varchar(255)
+  is_active boolean [default: true]
+  last_login_at timestamp
+  remember_token varchar(100)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table documents {
+  id bigint [pk, increment]
+  key varchar(255) [unique, not null]
+  name varchar(255) [not null]
+  description text [not null]
+  price decimal(8,2) [not null]
+  price_per_page decimal(8,2)
+  requirements json [not null]
+  processing_time varchar(255) [not null]
+  icon varchar(255) [default: 'fas fa-folder']
+  color varchar(255) [default: 'bg-yellow-400']
+  file_path varchar(255)
+  file_name varchar(255)
+  file_type varchar(255)
+  file_size int
+  is_active boolean [default: true]
+  sort_order int [default: 0]
+  document_type varchar(20) [default: 'student']
+  requires_clearance boolean [default: true]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table document_requests {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  request_number varchar(255) [unique, not null]
+  student_number varchar(255)
+  email varchar(255)
+  contact_no varchar(255)
+  surname varchar(255)
+  first_name varchar(255)
+  middle_initial varchar(255)
+  course_program varchar(255)
+  requested_documents json [not null]
+  status varchar(255) [default: 'pending']
+  requested_by varchar(255) [default: 'student']
+  admin_notes text
+  notes text
+  or_number varchar(100)
+  pickup_date datetime
+  payment_amount decimal(10,2)
+  pickup_instructions text
+  department_account_id bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table clearance_files {
+  id bigint [pk, increment]
+  title varchar(255) [not null]
+  file_path varchar(255) [not null]
+  file_name varchar(255) [not null]
+  file_size varchar(255) [not null]
+  mime_type varchar(255) [not null]
+  is_active boolean [default: true]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table student_clearance_uploads {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  document_request_id bigint
+  file_path varchar(255) [not null]
+  file_name varchar(255) [not null]
+  file_size varchar(255) [not null]
+  mime_type varchar(255) [not null]
+  status varchar(255) [default: 'pending']
+  admin_notes text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table department_approvals {
+  id bigint [pk, increment]
+  document_request_id bigint [not null]
+  department_account_id bigint [not null]
+  status varchar(20) [default: 'approved']
+  notes text
+  created_at timestamp
+  updated_at timestamp
+  
+  indexes {
+    (document_request_id, department_account_id) [unique]
+  }
+}
+
+Table notifications {
+  id bigint [pk, increment]
+  user_id bigint
+  admin_id bigint
+  notifiable_type varchar(255)
+  notifiable_id bigint
+  type varchar(255) [not null]
+  title varchar(255) [not null]
+  message text [not null]
+  is_read boolean [default: false]
+  data json
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table announcements {
+  id bigint [pk, increment]
+  content text [not null]
+  is_published boolean [default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table transaction_days {
+  id bigint [pk, increment]
+  day varchar(255) [not null]
+  time varchar(255) [not null]
+  is_published boolean [default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table password_reset_tokens {
+  email varchar(255) [pk]
+  token varchar(255) [not null]
+  created_at timestamp
+}
+
+// Relationships
+Ref: users.department_id > departments.id [delete: set null]
+Ref: department_accounts.department_id > departments.id [delete: cascade]
+Ref: document_requests.user_id > users.id [delete: cascade]
+Ref: document_requests.department_account_id > department_accounts.id [delete: set null]
+Ref: student_clearance_uploads.user_id > users.id [delete: cascade]
+Ref: student_clearance_uploads.document_request_id > document_requests.id [delete: cascade]
+Ref: department_approvals.document_request_id > document_requests.id [delete: cascade]
+Ref: department_approvals.department_account_id > department_accounts.id [delete: cascade]
+Ref: notifications.user_id > users.id [delete: cascade]
+Ref: notifications.admin_id > registrar_admins.id [delete: cascade]
